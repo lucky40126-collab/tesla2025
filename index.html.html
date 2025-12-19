@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TESLA 2025 | RESET THE DRIVE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Noto+Sans+TC:wght@300;500;700&display=swap');
+        
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            font-family: 'Noto Sans TC', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .tesla-font { font-family: 'Orbitron', sans-serif; }
+        .tesla-red { color: #E81922; }
+        .bg-tesla-red { background-color: #E81922; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+        }
+        .score-box {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(232, 25, 34, 0.2);
+        }
+        input[type="number"]::-webkit-inner-spin-button { display: none; }
+        .rule-badge {
+            background: rgba(232, 25, 34, 0.1);
+            border: 1px solid #E81922;
+            color: #E81922;
+            padding: 2px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body class="pb-20">
+
+    <header class="py-20 px-6 text-center border-b border-gray-900 bg-gradient-to-b from-black to-[#0a0a0a]">
+        <div class="tesla-font text-tesla-red text-sm tracking-[0.5em] mb-4">LAUNCHING 2025</div>
+        <h1 class="tesla-font text-5xl md:text-7xl font-bold tracking-widest mb-4">TESLA 2025</h1>
+        <h2 class="tesla-font text-2xl md:text-3xl tracking-[0.4em] text-gray-400">RESET THE DRIVE</h2>
+        <p class="mt-8 text-gray-500 max-w-2xl mx-auto leading-relaxed">
+            2025 的結束 = 舊系統的卸載、雜訊的清除、認知的升級。<br>
+            重啟方向，才能走向未來。
+        </p>
+        <div class="mt-10 flex justify-center space-x-6 text-xs tracking-widest text-gray-400 tesla-font">
+            <span class="border border-gray-800 px-4 py-2">UNLEARN</span>
+            <span class="border border-gray-800 px-4 py-2">RECODE</span>
+            <span class="border border-gray-800 px-4 py-2">RE-DRIVE</span>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6 mt-16 space-y-24">
+
+        <section class="sticky top-4 z-50 glass-card p-6 border-t-4 border-t-tesla-red shadow-2xl">
+            <div class="flex justify-around items-center">
+                <div class="text-center">
+                    <div class="tesla-font text-gray-400 text-sm mb-1">MODEL Y</div>
+                    <div id="final-y" class="text-4xl font-bold tesla-font tesla-red">0</div>
+                </div>
+                <div class="h-12 w-px bg-gray-800"></div>
+                <div class="text-center">
+                    <div class="tesla-font text-gray-400 text-sm mb-1">TOTAL VS</div>
+                </div>
+                <div class="h-12 w-px bg-gray-800"></div>
+                <div class="text-center">
+                    <div class="tesla-font text-gray-400 text-sm mb-1">MODEL 3</div>
+                    <div id="final-3" class="text-4xl font-bold tesla-font">0</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="game1" class="space-y-8">
+            <div class="text-center">
+                <span class="tesla-font tesla-red tracking-widest text-sm">MISSION 01</span>
+                <h3 class="text-4xl font-bold mt-2">UNLOAD THE NOISE</h3>
+                <p class="text-gray-400 mt-2 italic text-lg">甩掉便利貼：卸載雜訊</p>
+            </div>
+
+            <div class="glass-card p-8 grid md:grid-cols-2 gap-10">
+                <div class="space-y-6">
+                    <div>
+                        <span class="rule-badge">主持詞範本</span>
+                        <p class="mt-3 text-gray-300 leading-relaxed font-light">「2025 結束前，我們每個人身上都有很多標籤。Tesla 不靠情緒判斷，它靠數據。今天，我們先把不屬於自己的東西甩掉。」</p>
+                    </div>
+                    <div>
+                        <span class="rule-badge">象徵意義</span>
+                        <p class="mt-3 text-gray-400 text-sm leading-relaxed">便利貼＝標籤、偏見、他人期待。用甩掉的方式（而非撕掉），象徵讓標籤自然從體系中脫落，回歸高效率、去雜訊的 Tesla 核心 (Do more with less)。</p>
+                    </div>
+                    <div class="bg-white/5 p-4 rounded-lg">
+                        <span class="text-xs text-gray-500 tesla-font uppercase">Game Rules</span>
+                        <ul class="text-sm text-gray-300 mt-2 list-disc list-inside space-y-1">
+                            <li>全組人員身上貼滿便利貼</li>
+                            <li>限時內僅能靠身體抖動將其甩落</li>
+                            <li>嚴禁動手，自然掉落才計分</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div id="g1-y" class="score-box p-4 rounded-xl">
+                            <h4 class="tesla-font text-center text-xs mb-3 text-gray-500">MODEL Y</h4>
+                            <div class="space-y-2">
+                                <input type="number" oninput="sumScore('g1-y')" placeholder="R1" class="bg-transparent border-b border-gray-800 w-full text-center py-1">
+                                <input type="number" oninput="sumScore('g1-y')" placeholder="R2" class="bg-transparent border-b border-gray-800 w-full text-center py-1">
+                                <input type="number" oninput="sumScore('g1-y')" placeholder="R3" class="bg-transparent border-b border-gray-800 w-full text-center py-1">
+                                <div class="text-right tesla-red font-bold pt-2">Sum: <span class="total">0</span></div>
+                            </div>
+                        </div>
+                        <div id="g1-3" class="score-box p-4 rounded-xl">
+                            <h4 class="tesla-font text-center text-xs mb-3 text-gray-500">MODEL 3</h4>
+                            <div class="space-y-2">
+                                <input type="number" oninput="sumScore('g1-3')" placeholder="R1" class="bg-transparent border-b border-gray-800 w-full text-center py-1">
+                                <input type="number" oninput="sumScore('g1-3')" placeholder="R2" class="bg-transparent border-b border-gray-800 w-full text-center py-1">
+                                <input type="number" oninput="sumScore('g1-3')" placeholder="R3" class="bg-transparent border-b border-gray-800 w-full text-center py-1">
+                                <div class="text-right tesla-red font-bold pt-2">Sum: <span class="total">0</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="game2" class="space-y-8">
+            <div class="text-center">
+                <span class="tesla-font tesla-red tracking-widest text-sm">MISSION 02</span>
+                <h3 class="text-4xl font-bold mt-2">RECODE THE LANGUAGE</h3>
+                <p class="text-gray-400 mt-2 italic text-lg">猜國字：重寫語言系統</p>
+            </div>
+
+            <div class="glass-card p-8 grid md:grid-cols-2 gap-10">
+                <div class="space-y-6">
+                    <div>
+                        <span class="rule-badge">主持詞範本</span>
+                        <p class="mt-3 text-gray-300 leading-relaxed font-light">「語言限制了思考。就像以前我們以為車只能靠油。Tesla 重新定義『車』，現在我們也要重新定義你眼前的符號。」</p>
+                    </div>
+                    <div>
+                        <span class="rule-badge">象徵意義</span>
+                        <p class="mt-3 text-gray-400 text-sm leading-relaxed">國字拆解代表打破既有理解。對應 Tesla 核心：軟體定義世界 (Software-Defined Everything)，透過重新解構與編碼，看見事物的新本質。</p>
+                    </div>
+                    <div class="bg-white/5 p-4 rounded-lg">
+                        <span class="text-xs text-gray-500 tesla-font uppercase">Game Rules</span>
+                        <ul class="text-sm text-gray-300 mt-2 list-disc list-inside space-y-1">
+                            <li>投影展示被拆解的文字部件</li>
+                            <li>組員需快速搶答拼湊出的原字</li>
+                            <li>每輪難度隨組件破碎程度增加</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div id="g2-y" class="score-box p-4 rounded-xl">
+                            <h4 class="tesla-font text-center text-xs mb-3 text-gray-500">MODEL Y</h4>
+                            <div class="space-y-2">
+                                <input type="number" oninput="sumScore('g2-y')" placeholder="R1" class="bg-transparent border-b border-gray-800 w-full text-center py-1">
+                                <input type="number" oninput="sumScore('g2-y')" placeholder="R2" class="bg-transparent border-b border-gray-800 w-full text-center py-1">
+                                <input type="number" oninput="sumScore('g2-y')" placeholder="R3" class="bg-transparent border-b border-gray-800 w-full text-center py-1">
+                                <div class="text-right tesla-red font-bold pt-2">Sum: <span class="total">0</span></div>
+                            </div>
+                        </div>
+                        <div id="g2-3" class="score-box p-4 rounded-xl">
+                            <h4 class="tesla-font text-center text-xs mb-3 text-gray-500">MODEL 3</h4>
+                            <div class="space-y-2">
+                                <input type="number" oninput="sumScore('g2-3')" placeholder="R1" class="bg-transparent border-b border-gray-800 w-full text-center py-1">
+                                <input type="number" oninput="sumScore('g2-3')" placeholder="R2" class="bg-transparent border-b border-gray-800 w-full text-center py-1">
+                                <input type="number" oninput="sumScore('g2-3')" placeholder="R3" class="bg-transparent border-b border-gray-800 w-full text-center py-1">
+                                <div class="text-right tesla-red font-bold pt-2">Sum: <span class="total">0</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="game3" class="space-y-8">
+            <div class="text-center">
+                <span class="tesla-font tesla-red tracking-widest text-sm">MISSION 03</span>
+                <h3 class="text-4xl font-bold mt-2">PARTIAL DATA</h3>
+                <p class="text-gray-400 mt-2 italic text-lg">瞎子摸象：不完整資訊</p>
+            </div>
+
+            <div class="glass-card p-8 grid md:grid-cols-2 gap-10">
+                <div class="space-y-6">
+                    <div>
+                        <span class="rule-badge">主持詞範本</span>
+                        <p class="mt-3 text-gray-300 leading-relaxed font-light">「2025 最大的問題不是不知道，是只看到一點點就下結論。Tesla 的 AI 不靠單一感測器，而是靠全感知整合判斷。」</p>
+                    </div>
+                    <div>
+                        <span class="rule-badge">象徵意義</span>
+                        <p class="mt-3 text-gray-400 text-sm leading-relaxed">每人只摸到一部分資料，卻容易產生偏見。對應 Tesla 核心：FSD 全感知與多鏡頭整合。我們必須整合所有 Partial Data，才能獲得真相。</p>
+                    </div>
+                    <div class="bg-white/5 p-4 rounded-lg">
+                        <span class="text-xs text-gray-500 tesla-font uppercase">Game Rules</span>
+                        <ul class="text-sm text-gray-300 mt-2 list-disc list-inside space-y-1">
+                            <li>蒙眼組員觸摸神秘箱中物品一部分</li>
+                            <li>組員之間只能描述「質感與形狀」</li>
+                            <li>需拼湊所有人的描述來猜出正確答案</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div id="g3-y" class="score-box p-4 rounded-xl">
+                            <h4 class="tesla-font text-center text-xs mb-3 text-gray-500">MODEL Y</h4>
+                            <div class="space-y-2">
+                                <input type="number" oninput="sumScore('g3-y')" placeholder="R1" class="bg-transparent border-b border-gray-800 w-full text-center py-1">
+                                <input type="number" oninput="sumScore('g3-y')" placeholder="R2" class="bg-transparent border-b border-gray-800 w-full text-center py-1">
+                                <input type="number" oninput="sumScore('g3-y')" placeholder="R3" class="bg-transparent border-b border-gray-800 w-full text-center py-1">
+                                <div class="text-right tesla-red font-bold pt-2">Sum: <span class="total">0</span></div>
+                            </div>
+                        </div>
+                        <div id="g3-3" class="score-box p-4 rounded-xl">
+                            <h4 class="tesla-font text-center text-xs mb-3 text-gray-500">MODEL 3</h4>
+                            <div class="space-y-2">
+                                <input type="number" oninput="sumScore('g3-3')" placeholder="R1" class="bg-transparent border-b border-gray-800 w-full text-center py-1">
+                                <input type="number" oninput="sumScore('g3-3')" placeholder="R2" class="bg-transparent border-b border-gray-800 w-full text-center py-1">
+                                <input type="number" oninput="sumScore('g3-3')" placeholder="R3" class="bg-transparent border-b border-gray-800 w-full text-center py-1">
+                                <div class="text-right tesla-red font-bold pt-2">Sum: <span class="total">0</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-24 text-gray-600">
+        <div class="tesla-font tracking-[0.5em] mb-4">COMPLETING THE SYSTEM UPGRADE</div>
+        <div class="text-xs">© 2025 TESLA PARTY EXPERIENCE | POWERED BY AI</div>
+    </footer>
+
+    <script>
+        function sumScore(containerId) {
+            const container = document.getElementById(containerId);
+            const inputs = container.querySelectorAll('input');
+            let total = 0;
+            inputs.forEach(input => {
+                total += parseInt(input.value) || 0;
+            });
+            container.querySelector('.total').innerText = total;
+            calculateGrandTotal();
+        }
+
+        function calculateGrandTotal() {
+            let yTotal = 0;
+            let threeTotal = 0;
+
+            document.querySelectorAll('[id$="-y"] .total').forEach(el => {
+                yTotal += parseInt(el.innerText) || 0;
+            });
+
+            document.querySelectorAll('[id$="-3"] .total').forEach(el => {
+                threeTotal += parseInt(el.innerText) || 0;
+            });
+
+            document.getElementById('final-y').innerText = yTotal;
+            document.getElementById('final-3').innerText = threeTotal;
+        }
+    </script>
+</body>
+</html>
